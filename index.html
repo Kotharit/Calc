@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Advanced Calculator</title>
+  </head>
+  <body>
+    <div class="background-grid"></div> <!-- Geometric background element -->
+
+    <!-- Moved theme toggles directly inside body -->
+    <div class="theme-toggles">
+      <button id="light-theme-btn" class="theme-btn active" title="Light Theme">☀️</button>
+      <button id="dark-theme-btn" class="theme-btn" title="Dark Theme">🌙</button>
+      <button id="glass-theme-btn" class="theme-btn" title="Liquid Glass Theme">💧</button>
+    </div>
+
+    <div class="container">
+      <div class="calculator">
+        <input type="text" id="inputBox" placeholder="0" readonly />
+        <div>
+          <button class="button operator clear" data-action="clear">AC</button>
+          <button class="button operator delete" data-action="delete">DEL</button>
+          <button class="button operator" data-value="%">%</button>
+          <button class="button operator" data-value="/">/</button>
+        </div>
+        <div>
+          <button class="button number" data-value="7">7</button>
+          <button class="button number" data-value="8">8</button>
+          <button class="button number" data-value="9">9</button>
+          <button class="button operator" data-value="*">*</button>
+        </div>
+        <div>
+          <button class="button number" data-value="4">4</button>
+          <button class="button number" data-value="5">5</button>
+          <button class="button number" data-value="6">6</button>
+          <button class="button operator" data-value="-">-</button>
+        </div>
+        <div>
+          <button class="button number" data-value="1">1</button>
+          <button class="button number" data-value="2">2</button>
+          <button class="button number" data-value="3">3</button>
+          <button class="button operator" data-value="+">+</button>
+        </div>
+        <div>
+          <button class="button number" data-value="00">00</button>
+          <button class="button number" data-value="0">0</button>
+          <button class="button number" data-value=".">.</button>
+          <button class="button equalBtn" data-action="calculate">=</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

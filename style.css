@@ -1,0 +1,270 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500&display=swap');
+
+:root {
+    /* Dark Theme (Default) */
+    --bg-color: linear-gradient(45deg, #0a0a0a, #3a4452);
+    --calculator-border: 1px solid #717377;
+    --calculator-bg: transparent;
+    --calculator-shadow: 0px 3px 15px rgba(113, 115, 119, 0.5);
+    --input-bg: transparent;
+    --input-shadow: 0px 3px 15px rgba(84, 84, 84, 0.1);
+    --input-text-color: #ffffff;
+    --button-bg: transparent;
+    --button-text-color: #ffffff;
+    --button-shadow: -8px -8px 15px rgba(255, 255, 255, 0.1), 5px 5px 15px rgba(0, 0, 0, 0.2);
+    --equal-btn-bg: #fb7c14;
+    --operator-color: #6dee0a;
+    --theme-btn-bg: rgba(255, 255, 255, 0.1);
+    --theme-btn-color: #fff;
+    --theme-btn-active-bg: #6dee0a;
+    --geometric-color1: rgba(109, 238, 10, 0.08); /* Operator color transparent */
+    --geometric-color2: rgba(251, 124, 20, 0.08); /* Equal button color transparent */
+    --geometric-opacity: 0.2;
+    --geometric-animation: none;
+    --geometric-size: 50px 50px;
+}
+
+/* Light Theme */
+body.light-theme {
+    --bg-color: linear-gradient(45deg, #e0e0e0, #f0f0f0);
+    --calculator-border: 1px solid #ccc;
+    --calculator-bg: #f9f9f9;
+    --calculator-shadow: 0px 3px 15px rgba(0, 0, 0, 0.1);
+    --input-bg: #eee;
+    --input-shadow: inset 0px 3px 8px rgba(0, 0, 0, 0.1);
+    --input-text-color: #333;
+    --button-bg: #e0e0e0;
+    --button-text-color: #333;
+    --button-shadow: 5px 5px 10px rgba(0, 0, 0, 0.1), -5px -5px 10px rgba(255, 255, 255, 0.7);
+    --equal-btn-bg: #ff8c42;
+    --operator-color: #007bff;
+    --theme-btn-bg: rgba(0, 0, 0, 0.1);
+    --theme-btn-color: #333;
+    --theme-btn-active-bg: #007bff;
+    --geometric-color1: rgba(0, 123, 255, 0.08);
+    --geometric-color2: rgba(255, 140, 66, 0.08);
+    --geometric-opacity: 0.15;
+}
+
+/* Liquid Glass Theme */
+body.glass-theme {
+    --bg-color: linear-gradient(45deg, #1a2a3a, #0a0a0a);
+    --calculator-border: 1px solid rgba(255, 255, 255, 0.2);
+    --calculator-bg: rgba(255, 255, 255, 0.1);
+    --calculator-shadow: 0px 8px 32px 0 rgba(31, 38, 135, 0.37);
+    --input-bg: rgba(255, 255, 255, 0.05);
+    --input-shadow: inset 0px 4px 10px rgba(0, 0, 0, 0.2);
+    --input-text-color: #e0f7fa;
+    --button-bg: rgba(255, 255, 255, 0.08);
+    --button-text-color: #e0f7fa;
+    --button-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    --equal-btn-bg: #00bcd4; /* Cyan */
+    --operator-color: #00e676; /* Green */
+    --theme-btn-bg: rgba(255, 255, 255, 0.2);
+    --theme-btn-color: #e0f7fa;
+    --theme-btn-active-bg: #00bcd4;
+    --geometric-color1: rgba(0, 230, 118, 0.15); /* Glass operator color */
+    --geometric-color2: rgba(0, 188, 212, 0.15); /* Glass equal button color */
+    --geometric-opacity: 0.3;
+    --geometric-animation: backgroundShift 20s linear infinite;
+    --geometric-size: 50px 50px; /* Keep base size consistent */
+}
+
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--bg-color);
+    transition: background 0.5s ease;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Geometric Background */
+.background-grid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: var(--geometric-opacity);
+    transition: background-image 0.5s ease, opacity 0.5s ease; /* Transition grid properties */
+}
+
+/* Default simple grid for dark and light themes */
+.background-grid {
+    background-image: linear-gradient(0deg, var(--geometric-color1) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--geometric-color1) 1px, transparent 1px);
+    background-size: var(--geometric-size);
+}
+
+/* More complex pattern for glass theme */
+body.glass-theme .background-grid {
+    background-image:
+        radial-gradient(circle at 10% 20%, var(--geometric-color1) 0%, transparent 80%),
+        radial-gradient(circle at 90% 80%, var(--geometric-color2) 0%, transparent 80%),
+        linear-gradient(135deg, var(--geometric-color1) 25%, transparent 25%) -25px 0,
+        linear-gradient(225deg, var(--geometric-color1) 25%, transparent 25%) -25px 0,
+        linear-gradient(315deg, var(--geometric-color2) 25%, transparent 25%) 0px -25px,
+        linear-gradient(45deg, var(--geometric-color2) 25%, transparent 25%) 0px -25px;
+    background-size: var(--geometric-size);
+    animation: var(--geometric-animation);
+}
+
+
+@keyframes backgroundShift {
+    from {
+        background-position: 0 0;
+    }
+    to {
+        background-position: 500px 500px;
+    }
+}
+
+
+.container{
+    position: relative;
+    z-index: 1;
+}
+
+.theme-toggles {
+    position: absolute; /* Absolute positioning relative to body */
+    top: 20px;
+    right: 20px;
+    display: flex;
+    gap: 10px;
+    z-index: 10; /* Ensure it's above everything else */
+}
+
+.theme-btn {
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--theme-btn-bg);
+    color: var(--theme-btn-color);
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    transition: background 0.3s ease, color 0.3s ease, transform 0.1s ease;
+}
+
+.theme-btn:hover {
+    transform: translateY(-2px);
+}
+
+.theme-btn.active {
+    background: var(--theme-btn-active-bg);
+    color: white;
+}
+
+
+.calculator{
+    border: var(--calculator-border);
+    padding: 20px;
+    border-radius: 16px;
+    background: var(--calculator-bg);
+    box-shadow: var(--calculator-shadow);
+    transition: background 0.5s ease, border 0.5s ease, box-shadow 0.5s ease;
+    position: relative;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body.glass-theme .calculator {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+input{
+    width: 320px;
+    border: none;
+    padding: 24px;
+    margin: 10px;
+    background: var(--input-bg);
+    box-shadow: var(--input-shadow);
+    font-size: 40px;
+    text-align: right;
+    cursor: default;
+    color: var(--input-text-color);
+    border-radius: 10px;
+    transition: background 0.5s ease, color 0.5s ease, box-shadow 0.5s ease;
+}
+
+input::placeholder{
+    color: var(--input-text-color);
+    opacity: 0.7;
+}
+
+button{
+    border: none;
+    width: 60px;
+    height: 60px;
+    margin: 10px;
+    border-radius: 50%;
+    background: var(--button-bg);
+    color: var(--button-text-color);
+    font-size: 20px;
+    box-shadow: var(--button-shadow);
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.1s ease;
+    position: relative;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:active {
+    transform: scale(0.95);
+    box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.equalBtn{
+    background-color: var(--equal-btn-bg);
+    color: white;
+}
+
+.equalBtn:active {
+    box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.operator{
+    color: var(--operator-color);
+}
+
+/* Ripple Effect Styles */
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    transform: scale(0);
+    animation: ripple 0.6s linear;
+    background-color: rgba(255, 255, 255, 0.7);
+    pointer-events: none;
+    z-index: 1;
+}
+
+body.light-theme .ripple {
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+body.glass-theme .ripple {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+@keyframes ripple {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
